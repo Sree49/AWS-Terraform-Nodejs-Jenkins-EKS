@@ -9,5 +9,5 @@ terraform {
 
 # Configure the AWS Provider
 provider "aws" {
-  region = "ap-south-1"     #change region as per you requirement
+  region = "ap-southeast-2" #change region as per you requirement
 }

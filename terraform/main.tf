@@ -1,7 +1,7 @@
 resource "aws_instance" "web" {
-  ami                    = "ami-02a81e6fef210ed9e"      
+  ami                    = "ami-02a81e6fef210ed9e"
   instance_type          = "m7i-flex.large"
-  key_name               = "vm01"             
+  key_name               = "vm01"
   vpc_security_group_ids = [aws_security_group.Jenkins-VM-SG.id]
   user_data              = templatefile("./install.sh", {})
 
