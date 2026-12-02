@@ -43,7 +43,7 @@ pipeline{
          }
          stage('Checkout from Git'){
              steps{
-                 git branch: 'main', url: 'https://github.com/Sree49/AWS-Terraform-Maven-Jenkins-EKS.git'
+                 git branch: 'main', url: 'https://github.com/Sree49/AWS-Terraform-Nodejs-Jenkins-EKS.git'
              }
          }
          stage("Sonarqube Analysis "){
