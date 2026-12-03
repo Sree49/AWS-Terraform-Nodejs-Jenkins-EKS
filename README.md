@@ -1,3 +1,5 @@
+AWS-Terraform-Nodejs-Jenkins-EKS : Swiggy app clone.
+
 Create terraform folder and add files.
 
 Create IAM user and provide admin access. Go to user and create access key.
@@ -24,7 +26,7 @@ in system - add sonarqube url.
 
 create webhook in sonarqube. http://private-ip:8080/sonarqube-webhook/
 
-pipeline{
+     pipeline{
      agent any
      
      tools{
@@ -88,7 +90,7 @@ pipeline{
              }
          }
      }
- }
+      }
 
 1--Install kubectl on Jenkins
 
@@ -153,7 +155,8 @@ create credential- secret file
 
 =============================================================================================================================================================================================
 1--Jenkins Pipeline Script
-pipeline{
+
+     pipeline{
      agent any
      
      tools{
@@ -189,10 +192,10 @@ pipeline{
         timeout(time: 5, unit: 'MINUTES') {
             script {
                 waitForQualityGate abortPipeline: true, credentialsId: 'sonar'
-            }
-        }
-    }
-}
+                   }
+                  }
+              }
+          }
 
          stage('Install Dependencies') {
              steps {
@@ -221,7 +224,7 @@ pipeline{
              }
          }
          
-stage('Deploy to Kubernets'){
+          stage('Deploy to Kubernets'){
              steps{
                  script{
                      dir('Kubernetes') {
@@ -233,11 +236,9 @@ stage('Deploy to Kubernets'){
                      }
                  }
              }
-}
-
-
-     }
- }
+          }
+          }
+      }
 
 Cleanup
 
