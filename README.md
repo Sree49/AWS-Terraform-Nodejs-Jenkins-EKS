@@ -91,38 +91,55 @@ pipeline{
  }
 
 1--Install kubectl on Jenkins
+
  sudo apt update
+ 
  sudo apt install curl
+ 
  curl -LO https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl
+ 
  sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+ 
  kubectl version --client
 
 2--Install AWS Cli
 
 curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+
 sudo apt install unzip
+
 unzip awscliv2.zip
+
 sudo ./aws/install
+
 aws --version
 
 3--Installing  eksctl
 
 curl --silent --location "https://github.com/weaveworks/eksctl/releases/latest/download/eksctl_$(uname -s)_amd64.tar.gz" | tar xz -C /tmp
+
 cd /tmp
+
 sudo mv /tmp/eksctl /bin
+
 eksctl version
 
 add IAM role to ec2 instance- administrator access.
 
 4--Setup Kubernetes using eksctl
+
 Refer--https://github.com/aws-samples/eks-workshop/issues/734
+
 eksctl create cluster --name swiggy-clone \
 --region ap-southeast-2 \
 --node-type t3.micro \
---nodes 3 \
+--nodes 3 
+
 5-- Verify Cluster with below command
-$ kubectl get nodes
-$ kubectl get svc
+
+kubectl get nodes
+
+kubectl get svc
 
 cd ~/.kube && ls -la
 
@@ -223,10 +240,33 @@ stage('Deploy to Kubernets'){
  }
 
 Cleanup
+
 1--Delete EKS Cluster
-$ eksctl delete cluster swiggy-clone --region ap-southeast-2     OR    eksctl delete cluster --region=ap-south-1 --name=virtualtechbox-cluster
+
+$ eksctl delete cluster swiggy-clone --region ap-southeast-2
+
 2--Delete EC2 Instance with below Terraform Command
+
 terraform destroy
+
+
+App:
+
+<img src="./Photos/app.png" alt="app" width="400">
+
+<img src="./Photos/pipeline-syntax.png" alt="pipeline-syntax" width="400">
+
+<img src="./Photos/pipeline-syntax2.png" alt="pipeline-syntax" width="400">
+
+<img src="./Photos/pods.png" alt="pods" width="400">
+
+<img src="./Photos/servers.png" alt="servers" width="400">
+
+<img src="./Photos/stack.png" alt="stack" width="400">
+
+<img src="./Photos/sonarqube.png" alt="sonarqube" width="400">
+
+
 
 
 
