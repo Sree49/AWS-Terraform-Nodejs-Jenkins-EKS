@@ -54,6 +54,7 @@ yarn-error.log*
 
 ### VS Code ###
 .vscode/
+.terraform.lock.hcl
 terraform.exe
 terraform/.terraform.lock.hcl
 **/.terraform/*
