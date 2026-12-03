@@ -244,11 +244,11 @@ Cleanup
 
 1--Delete EKS Cluster
 
-$ eksctl delete cluster swiggy-clone --region ap-southeast-2
+eksctl delete cluster swiggy-clone --region ap-southeast-2
 
 2--Delete EC2 Instance with below Terraform Command
 
-terraform destroy
+./terraform destroy --auto-approve
 
 
 App:
