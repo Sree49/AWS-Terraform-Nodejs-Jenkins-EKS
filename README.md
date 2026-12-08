@@ -132,10 +132,7 @@ add IAM role to ec2 instance- administrator access.
 
 Refer--https://github.com/aws-samples/eks-workshop/issues/734
 
-eksctl create cluster --name swiggy-clone \
---region ap-southeast-2 \
---node-type t3.micro \
---nodes 3 
+eksctl create cluster --name swiggy-clone --region ap-southeast-2 --node-type t3.micro --nodes 3 
 
 5-- Verify Cluster with below command
 
